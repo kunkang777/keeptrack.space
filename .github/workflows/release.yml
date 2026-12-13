@@ -33,6 +33,9 @@ permissions:
 jobs:
   release:
     name: Semantic Release
+    # Upstream only: forks (e.g. the Modulyth deployment) have no RELEASE_TOKEN
+    # and must not cut their own releases. back-merge is skipped with it.
+    if: github.repository == 'thkruz/keeptrack.space'
     runs-on: ubuntu-latest
     permissions:
       contents: write # push the release commit + tag

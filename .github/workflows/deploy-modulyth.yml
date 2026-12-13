@@ -1,0 +1,57 @@
+---
+name: Deploy Modulyth Satellite Tracker
+
+# Builds the configs/modulyth profile and uploads dist/ to the Cloudflare Pages
+# project behind https://tracker.modulyth.com. Setup: docs/modulyth.md.
+#
+# Built here rather than with Cloudflare's Git integration because .gitmodules
+# lists the private plugins-pro submodule over SSH; this job only fetches the
+# public ootk submodule.
+
+"on":
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-modulyth
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build and deploy
+    if: github.repository == 'kunkang777/keeptrack.space'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      # build:modulyth also fetches the public ootk submodule.
+      - name: Build
+        env:
+          # Free key from keeptrack.space; it is embedded in the client bundle by design.
+          KEEPTRACK_API_KEY: ${{ secrets.KEEPTRACK_API_KEY }}
+        run: pnpm run build:modulyth
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=modulyth-tracker --branch=main --commit-dirty=true

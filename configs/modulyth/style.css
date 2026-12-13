@@ -1,0 +1,33 @@
+/*
+ * Modulyth theme for the Satellite Tracker.
+ * Keeps every rule from the default stylesheet and only swaps the red
+ * accent for Modulyth blue (same approach as configs/celestrak/style.css).
+ */
+@import url('../../public/css/style.css');
+
+:root {
+  /* Accent primitives (the default palette is red) */
+  --kt-red-400: #2997ff !important;
+  --kt-red-500: #0071e3 !important;
+  --kt-red-600: #004f9e !important;
+
+  /* Semantic accent tokens */
+  --kt-accent: #0071e3 !important;
+  --kt-accent-light: #2997ff !important;
+  --kt-accent-dark: #004f9e !important;
+  --kt-text-accent: #64b5ff !important;
+
+  /* Legacy aliases (match loading-screen.css) */
+  --color-primary: #0071e3 !important;
+  --color-primary-light: #2997ff !important;
+  --color-primary-dark: #004f9e !important;
+  --color-dark-background: #161617 !important;
+  --color-dark-border: #2c2c2e !important;
+  --color-dark-text-accent: #64b5ff !important;
+  --color-dark-text-muted: #8e8e93 !important;
+  --colorTertiary: #0071e3 !important;
+
+  /* Icon images are cyan; the default filter turns them red. Tint them Modulyth blue. */
+  --filter-icon-blue: hue-rotate(18deg) brightness(0.9) saturate(1.6);
+  --filter-icon-blue-hover: hue-rotate(18deg) brightness(1.05) saturate(1.6);
+}

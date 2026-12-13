@@ -1,0 +1,20 @@
+# Cloudflare Pages response headers for the Modulyth Satellite Tracker.
+# finalize-dist.mjs writes this over dist/_headers (upstream's copy reports
+# CSP violations to KeepTrack's own telemetry server).
+
+# These asset groups never change in place; ship a new file name instead.
+/wasm/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/textures/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Only modulyth.com (and its Cloudflare Pages previews) may embed the tracker.
+/*
+  Content-Security-Policy: frame-ancestors 'self' https://modulyth.com https://www.modulyth.com https://modulyth.pages.dev https://*.modulyth.pages.dev
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), geolocation=(self), fullscreen=(self)
