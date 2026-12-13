@@ -44,6 +44,7 @@
     "build:companion": "tsx ./scripts/plugin/index.ts sync --skip-locales && tsx ./build/generate-translation.ts && tsx ./build/build-manager.ts production --profile=companion --skip-locales",
     "build:epfl": "tsx ./scripts/plugin/index.ts sync --skip-locales && tsx ./build/generate-translation.ts && tsx ./build/build-manager.ts production --profile=epfl --skip-locales",
     "build:offline": "tsx ./scripts/plugin/index.ts sync --skip-locales && tsx ./build/generate-translation.ts && tsx ./build/build-manager.ts production --profile=offline --skip-locales",
+    "build:modulyth": "git submodule update --init --depth 1 -- src/engine/ootk && tsx ./scripts/plugin/index.ts sync --skip-locales && tsx ./build/generate-translation.ts && tsx ./build/build-manager.ts production --profile=modulyth --skip-locales && node ./configs/modulyth/finalize-dist.mjs",
     "build:solar-system": "tsx ./scripts/plugin/index.ts sync --skip-locales && tsx ./build/generate-translation.ts && tsx ./build/build-manager.ts production --profile=solar-system --skip-locales",
     "upload:sourcemaps": "tsx ./build/lib/sourcemap-uploader.ts",
     "changelog": "auto-changelog",

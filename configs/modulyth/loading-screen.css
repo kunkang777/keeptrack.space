@@ -1,0 +1,20 @@
+@import url('../../public/css/design-tokens.css');
+@import url('../../public/css/loading-screen.common.css');
+
+:root {
+  --colorTertiary: #0071e3 !important;
+  --color-dark-background: #161617 !important;
+  --color-dark-border: #2c2c2e !important;
+  --color-dark-text-accent: #64b5ff !important;
+  --color-dark-text-muted: #8e8e93 !important;
+  /* Modulyth blue */
+  --color-primary: #0071e3 !important;
+  --color-text-accent: #2997ff;
+  --color-primary-light: #2997ff !important;
+  --color-primary-dark: #004f9e !important;
+}
+
+/* The wordmark already says "Satellite Tracker"; hide the build edition label. */
+#logo-edition {
+  display: none;
+}
